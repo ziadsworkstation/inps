@@ -47,6 +47,15 @@ alpha=alpha.resize((W,H),Image.LANCZOS).filter(ImageFilter.GaussianBlur(SOFT))
 a=(np.array(alpha).astype(np.float32)/255)[...,None]
 out=clean*(1-a)+ink*a
 out[a[...,0]>0.05]+=rng.normal(0,1,((a[...,0]>0.05).sum(),1))*grain*0.8
+# remove the Gemini sparkle in the bottom-right corner (greyish, low-saturation blob on dark blue)
+box=np.zeros((H,W),bool); box[464:504,464:504]=True
+o8=out.clip(0,255).astype(np.uint8)
+sat=o8.max(2).astype(int)-o8.min(2).astype(int)
+wm=(box&(o8.mean(2)>90)&(sat<70)).astype(np.uint8)*255
+wm=cv2.dilate(wm,np.ones((5,5),np.uint8))
+out=cv2.inpaint(o8,wm,5,cv2.INPAINT_TELEA).astype(np.float32)
+dark=src[440:470,470:505]; wmask=wm>0
+out[wmask]+=rng.normal(0,1,(wmask.sum(),1))*dark.std((0,1))*0.9
 img=Image.fromarray(out.clip(0,255).astype(np.uint8))
 img.save('NLU_phone_512.png')
 img.save('NLU_phone_512.jpg',quality=100,subsampling=0)
