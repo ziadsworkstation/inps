@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NLU — Postal Marbella</title>
+<style>
+  @font-face { font-family: "Bodoni72"; font-weight: 700; src: url("../assets/bodoni-72-oldstyle-bold.ttf"); }
+  @font-face { font-family: "Bodoni72"; font-style: italic; font-weight: 400; src: url("../assets/bodoni-72-oldstyle-book-italic.ttf"); }
+  @font-face { font-family: "Montserrat"; font-weight: 800; src: url("../assets/montserrat-latin-800-normal.woff2") format("woff2"); }
+  :root { --blue: #6077f0; --ink: #1c1c1c; --white: #f5f8f7; --tint: #c3cdfa; }
+  html, body { margin: 0; background: var(--blue); }
+  #canvas { position: relative; width: 1240px; height: 1754px; background: var(--blue); overflow: hidden;
+            display: flex; align-items: center; justify-content: center; }
+  #art { display: block; }
+  #grain { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="canvas">
+<svg id="art" viewBox="0 0 1000 1414" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- two-tone vertical bands, the "paper cut" fill -->
+    <pattern id="stripes" width="140" height="10" patternUnits="userSpaceOnUse" x="20">
+      <rect width="70" height="10" fill="var(--white)"/><rect x="70" width="70" height="10" fill="var(--tint)"/>
+    </pattern>
+    <!-- torn / hand-cut edges -->
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="9"/>
+    </filter>
+    <!-- wax-crayon texture: fine speckle modulated by soft horizontal drifts -->
+    <filter id="crayon" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.38 0.6" numOctaves="3" seed="11" result="fine"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.004 0.03" numOctaves="2" seed="3" result="drift"/>
+      <feComposite in="fine" in2="drift" operator="arithmetic" k1="0" k2="0.9" k3="0.9" k4="-0.20" result="mix"/>
+      <feColorMatrix in="mix" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.6 0 0 0 -0.2" result="a"/>
+      <feComponentTransfer in="a" result="mask"><feFuncA type="discrete" tableValues="0 0 1 1 1 1"/></feComponentTransfer>
+      <feFlood flood-color="#1c1c1c"/>
+      <feComposite in2="mask" operator="in"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    <!-- La Concha: broad massif with its pointed summit, set in a square-ish block -->
+    <clipPath id="mountainClip">
+      <path id="mountainPath" d="M62 1112 L62 768 C140 742 212 708 276 664 C330 626 368 588 402 548
+               C428 518 446 492 462 470 C476 452 490 452 502 470 C528 506 556 548 596 586
+               C640 626 700 650 770 670 C800 678 822 688 838 700 L838 1080 C838 1098 826 1112 806 1112 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- sun -->
+  <g filter="url(#rough)">
+    <circle cx="262" cy="248" r="148" fill="url(#stripes)"/>
+  </g>
+
+  <!-- sticker -->
+  <g transform="rotate(-8 722 196)">
+    <ellipse cx="722" cy="196" rx="132" ry="74" fill="var(--white)" stroke="var(--ink)" stroke-width="4"/>
+    <image href="../assets/notlikeus-logo.svg" x="622" y="176" width="200" height="40"/>
+  </g>
+
+  <!-- mountain: stripes underneath, crayon ink on top -->
+  <g filter="url(#rough)">
+    <g clip-path="url(#mountainClip)">
+      <rect x="0" y="440" width="1000" height="700" fill="url(#stripes)"/>
+      <rect x="0" y="440" width="1000" height="700" fill="#1c1c1c" filter="url(#crayon)"/>
+    </g>
+  </g>
+
+  <!-- palm and sea cut out of the mountain -->
+  <g filter="url(#rough)">
+    <path id="palm" fill="var(--blue)" d=""/>
+    <path fill="url(#stripes)" d="M236 1006 C300 966 370 962 430 986 C490 1010 548 1012 610 982
+             C664 956 724 954 790 984 C812 994 808 1018 786 1024 C724 1040 676 1016 622 1036
+             C556 1060 490 1052 430 1030 C370 1008 310 1014 262 1040 C236 1054 210 1022 236 1006 Z"/>
+  </g>
+
+  <!-- vertical type -->
+  <text x="0" y="0" transform="translate(958 1110) rotate(-90)" font-family="Montserrat" font-weight="800"
+        font-size="112" letter-spacing="10" fill="var(--white)">NLU 2027</text>
+
+  <!-- title -->
+  <text id="title" x="500" y="1336" text-anchor="middle" font-family="Bodoni72" font-weight="700"
+        font-size="196" fill="var(--white)" textLength="876" lengthAdjust="spacingAndGlyphs">MARBELLA</text>
+</svg>
+<svg id="grain" xmlns="http://www.w3.org/2000/svg">
+  <filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="2"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.1  0 0 0 0 0.1  0 0 0 0 0.15  0 0 0 0.16 0"/></filter>
+  <rect width="100%" height="100%" filter="url(#g)"/>
+</svg>
+</div>
+<script>
+  // palm silhouette: tapered trunk + curved fronds radiating from the crown
+  (function () {
+    const cx = 452, cy = 772, parts = [];
+    parts.push(`M${cx-10} ${cy+8} C${cx-14} ${cy+90} ${cx-30} ${cy+170} ${cx-46} ${cy+232}
+                L${cx-12} ${cy+232} C${cx+2} ${cy+170} ${cx+14} ${cy+90} ${cx+12} ${cy+8} Z`);
+    const fronds = [[-168,150,52],[-140,170,40],[-112,150,34],[-76,120,26],[-30,135,30],[8,165,38],[40,150,50],[-200,120,60]];
+    for (const [deg, len, droop] of fronds) {
+      const a = deg * Math.PI / 180, ux = Math.cos(a), uy = Math.sin(a), nx = -uy, ny = ux;
+      const tx = cx + ux * len, ty = cy + uy * len + droop;
+      const mx = cx + ux * len * 0.5, my = cy + uy * len * 0.5 - 18;
+      const w = 40;
+      parts.push(`M${cx} ${cy} Q${mx + nx*w} ${my + ny*w} ${tx} ${ty} Q${mx - nx*w*0.15} ${my - ny*w*0.15 + 22} ${cx} ${cy} Z`);
+    }
+    document.getElementById("palm").setAttribute("d", parts.join(" "));
+  })();
+  const fmt = new URLSearchParams(location.search).get("format") || "postal";
+  const sizes = { postal: [1240, 1754], feed: [1080, 1350], stories: [1080, 1920] };
+  const [W, H] = sizes[fmt];
+  const c = document.getElementById("canvas"); c.style.width = W + "px"; c.style.height = H + "px";
+  const art = document.getElementById("art");
+  const s = Math.min(W / 1000, H / 1414);
+  art.setAttribute("width", 1000 * s); art.setAttribute("height", 1414 * s);
+</script>
+</body>
+</html>
