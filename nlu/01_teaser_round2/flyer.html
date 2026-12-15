@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NLU — Ready for round 2</title>
+<style>
+  @font-face { font-family: "Montserrat"; font-weight: 400; src: url("../assets/montserrat-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Montserrat"; font-weight: 500; src: url("../assets/montserrat-latin-500-normal.woff2") format("woff2"); }
+  :root { --bg: #f5f8f7; --ink: #1c1c1c; }
+  html, body { margin: 0; padding: 0; background: var(--bg); }
+  .canvas { position: relative; width: 1080px; height: 1350px; background: var(--bg); overflow: hidden; }
+  .canvas.stories { height: 1920px; }
+  .stack { position: absolute; left: 0; right: 0; top: 500px; display: flex; flex-direction: column; align-items: center; }
+  .stories .stack { top: 725px; }
+  .logo { display: block; width: 312px; height: auto; }
+  .info { margin-top: 118px; width: 560px; font-family: "Montserrat", sans-serif; font-weight: 400;
+          font-size: 34px; letter-spacing: -0.05em; line-height: 1.18; color: var(--ink); white-space: nowrap; }
+  .row { display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+  <div class="canvas" id="canvas">
+    <div class="stack">
+      <img class="logo" src="../assets/notlikeus-logo.svg" alt="notlikeus">
+      <div class="info">
+        <div class="row"><span>READY FOR ROUND 2?</span><span>2027</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    if (new URLSearchParams(location.search).get("format") === "stories") document.getElementById("canvas").classList.add("stories");
+  </script>
+</body>
+</html>
