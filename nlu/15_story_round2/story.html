@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NLU — Story round 2</title>
+<style>
+  @font-face { font-family: "Bodoni72"; font-weight: 400; src: url("../assets/bodoni-72-oldstyle-book.ttf"); }
+  @font-face { font-family: "Bodoni72"; font-style: italic; font-weight: 400; src: url("../assets/bodoni-72-oldstyle-book-italic.ttf"); }
+  html, body { margin: 0; background: #fff; }
+  #canvas { width: 1080px; height: 1920px; background: #fff; overflow: hidden; }
+  svg { display: block; }
+</style>
+</head>
+<body>
+<div id="canvas">
+<svg width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- same worn rubber-stamp ink and hand-cut edges as the postcards -->
+    <filter id="worn" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="8" result="big"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="21" result="fine"/>
+      <feComposite in="big" in2="fine" operator="arithmetic" k2="0.8" k3="0.55" k4="-0.08" result="mix"/>
+      <feColorMatrix in="mix" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.4 0 0 0 -0.45" result="a"/>
+      <feComponentTransfer in="a" result="holes"><feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 0"/></feComponentTransfer>
+      <feComposite in="SourceGraphic" in2="holes" operator="in"/>
+    </filter>
+    <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" seed="12" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="10"/>
+    </filter>
+    <filter id="inkLogo"><feFlood flood-color="#6077f0"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+    <path id="arc" d="M 470 1262 A 70 70 0 0 1 610 1262"/>
+  </defs>
+
+  <g filter="url(#worn)" fill="#6077f0" stroke="#6077f0">
+    <!-- logo -->
+    <image href="../assets/notlikeus-logo.svg" x="320" y="700" width="440" height="87" filter="url(#inkLogo)"/>
+
+    <!-- line -->
+    <text x="540" y="960" text-anchor="middle" font-family="Bodoni72" font-style="italic" font-size="60" stroke="none">are you ready</text>
+    <text x="540" y="1032" text-anchor="middle" font-family="Bodoni72" font-style="italic" font-size="60" stroke="none">for round 2?</text>
+
+    <!-- hand-cut round postmark with the year -->
+    <g filter="url(#rough)" transform="rotate(-10 540 1290)">
+      <circle cx="540" cy="1290" r="108" fill="none" stroke-width="6"/>
+      <circle cx="540" cy="1290" r="96" fill="none" stroke-width="2.5"/>
+      <text x="540" y="1312" text-anchor="middle" font-family="Bodoni72" font-size="64" stroke="none" letter-spacing="3">2027</text>
+    </g>
+  </g>
+</svg>
+</div>
+</body>
+</html>
