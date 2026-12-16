@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NLU — Postal Marbella (foto)</title>
+<style>
+  @font-face { font-family: "Bodoni72"; font-weight: 400; src: url("../assets/bodoni-72-oldstyle-book.ttf"); }
+  :root { --blue: #6077f0; --paper: #ffffff; }
+  html, body { margin: 0; background: var(--paper); }
+  #canvas { position: relative; width: 1240px; height: 1754px; background: var(--paper); overflow: hidden;
+            display: flex; align-items: center; justify-content: center; }
+  #art { display: block; }
+</style>
+</head>
+<body>
+<div id="canvas">
+<svg id="art" viewBox="0 0 1000 1414" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <filter id="worn" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="8" result="big"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="21" result="fine"/>
+      <feComposite in="big" in2="fine" operator="arithmetic" k2="0.8" k3="0.55" k4="-0.08" result="mix"/>
+      <feColorMatrix in="mix" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.4 0 0 0 -0.45" result="a"/>
+      <feComponentTransfer in="a" result="holes"><feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 0"/></feComponentTransfer>
+      <feComposite in="SourceGraphic" in2="holes" operator="in"/>
+    </filter>
+    <!-- photo printed in NLU blue: luminance -> deep navy / Candy Blue / white, plus print grain -->
+    <filter id="duo" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0" result="lum"/>
+      <feComponentTransfer in="lum" result="curve">
+        <feFuncR type="table" tableValues="0 0.18 0.5 0.85 1"/><feFuncG type="table" tableValues="0 0.18 0.5 0.85 1"/><feFuncB type="table" tableValues="0 0.18 0.5 0.85 1"/>
+      </feComponentTransfer>
+      <feComponentTransfer in="curve" result="tone">
+        <feFuncR type="table" tableValues="0.07 0.376 1"/>
+        <feFuncG type="table" tableValues="0.11 0.467 1"/>
+        <feFuncB type="table" tableValues="0.33 0.941 1"/>
+      </feComponentTransfer>
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="5" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.6  0 0 0 0.22 0" result="grain"/>
+      <feBlend in="grain" in2="tone" mode="multiply" result="g"/>
+      <feComposite in="g" in2="SourceGraphic" operator="in"/>
+    </filter>
+    <filter id="inkLogo"><feFlood flood-color="#6077f0"/><feComposite in2="SourceAlpha" operator="in"/></filter>
+    <clipPath id="photoClip"><rect x="216" y="236" width="568" height="760"/></clipPath>
+    <path id="arcTop" d="M 834 1004 A 62 62 0 0 1 958 1004"/>
+  </defs>
+
+  <!-- the photo, printed into the stamp window -->
+  <image href="photo.jpg" x="216" y="236" width="568" height="760" preserveAspectRatio="xMidYMid slice"
+         clip-path="url(#photoClip)" filter="url(#duo)"/>
+
+  <g filter="url(#worn)" fill="var(--blue)" stroke="var(--blue)">
+    <path id="perf" fill="none" stroke-width="5" d=""/>
+    <rect x="198" y="218" width="604" height="938" fill="none" stroke-width="4"/>
+    <rect x="216" y="236" width="568" height="760" fill="none" stroke-width="3"/>
+
+    <text x="500" y="1124" text-anchor="middle" font-family="Bodoni72" font-size="118" stroke="none"
+          textLength="540" lengthAdjust="spacingAndGlyphs">MARBELLA</text>
+
+    <g fill="none" stroke-width="5" stroke-linecap="round" id="waves"></g>
+
+    <g transform="rotate(-12 896 1000)">
+      <circle cx="896" cy="1000" r="92" fill="var(--paper)" stroke-width="5"/>
+      <circle cx="896" cy="1000" r="83" fill="none" stroke-width="2"/>
+      <text font-family="Bodoni72" font-size="40" stroke="none" letter-spacing="8">
+        <textPath href="#arcTop" startOffset="50%" text-anchor="middle">NLU</textPath></text>
+      <text x="896" y="1032" text-anchor="middle" font-family="Bodoni72" font-size="50" stroke="none" letter-spacing="2">2027</text>
+    </g>
+  </g>
+
+  <!-- notlikeus sticker on the top-right corner -->
+  <g transform="rotate(7 790 196)">
+    <ellipse cx="790" cy="196" rx="138" ry="62" fill="var(--paper)" stroke="var(--blue)" stroke-width="4"/>
+    <image href="../assets/notlikeus-logo.svg" x="684" y="175" width="212" height="42" filter="url(#inkLogo)"/>
+  </g>
+</svg>
+</div>
+<script>
+  const NS = "http://www.w3.org/2000/svg";
+  (function () {
+    const x0 = 166, y0 = 186, x1 = 834, y1 = 1188, r = 13;
+    const nx = Math.round((x1 - x0) / (2 * r * 1.55)), ny = Math.round((y1 - y0) / (2 * r * 1.55));
+    const sx = (x1 - x0) / nx, sy = (y1 - y0) / ny;
+    let d = `M${x0} ${y0}`;
+    for (let i = 0; i < nx; i++) { const a = x0 + i * sx + (sx - 2 * r) / 2; d += ` L${a} ${y0} A${r} ${r} 0 0 0 ${a + 2 * r} ${y0}`; } d += ` L${x1} ${y0}`;
+    for (let i = 0; i < ny; i++) { const a = y0 + i * sy + (sy - 2 * r) / 2; d += ` L${x1} ${a} A${r} ${r} 0 0 0 ${x1} ${a + 2 * r}`; } d += ` L${x1} ${y1}`;
+    for (let i = 0; i < nx; i++) { const a = x1 - i * sx - (sx - 2 * r) / 2; d += ` L${a} ${y1} A${r} ${r} 0 0 0 ${a - 2 * r} ${y1}`; } d += ` L${x0} ${y1}`;
+    for (let i = 0; i < ny; i++) { const a = y1 - i * sy - (sy - 2 * r) / 2; d += ` L${x0} ${a} A${r} ${r} 0 0 0 ${x0} ${a - 2 * r}`; } d += " Z";
+    document.getElementById("perf").setAttribute("d", d);
+  })();
+  (function () {
+    const g = document.getElementById("waves");
+    for (let i = 0; i < 5; i++) {
+      const y = 300 + i * 26; let d = "";
+      for (let x = 60; x <= 330; x += 4) d += (d ? " L" : "M") + x + " " + (y + Math.sin((x - 60) / 46 + i * 0.15) * 10).toFixed(1);
+      const p = document.createElementNS(NS, "path"); p.setAttribute("d", d);
+      if (i === 2) p.setAttribute("stroke-dasharray", "28 14 300");
+      g.appendChild(p);
+    }
+  })();
+  const fmt = new URLSearchParams(location.search).get("format") || "postal";
+  const sizes = { postal: [1240, 1754], feed: [1080, 1350], stories: [1080, 1920] };
+  const [W, H] = sizes[fmt];
+  const c = document.getElementById("canvas"); c.style.width = W + "px"; c.style.height = H + "px";
+  const art = document.getElementById("art"), s = Math.min(W / 1000, H / 1414);
+  art.setAttribute("width", 1000 * s); art.setAttribute("height", 1414 * s);
+</script>
+</body>
+</html>
