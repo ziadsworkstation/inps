@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NLU — Postal Marbella (sello)</title>
+<style>
+  @font-face { font-family: "Bodoni72"; font-weight: 400; src: url("../assets/bodoni-72-oldstyle-book.ttf"); }
+  @font-face { font-family: "Bodoni72"; font-style: italic; font-weight: 400; src: url("../assets/bodoni-72-oldstyle-book-italic.ttf"); }
+  :root { --blue: #6077f0; --paper: #ffffff; }
+  html, body { margin: 0; background: var(--paper); }
+  #canvas { position: relative; width: 1240px; height: 1754px; background: var(--paper); overflow: hidden;
+            display: flex; align-items: center; justify-content: center; }
+  #art { display: block; }
+</style>
+</head>
+<body>
+<div id="canvas">
+<svg id="art" viewBox="0 0 1000 1414" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- worn rubber-stamp ink: clumpy holes + fine speckle knocked out of the blue -->
+    <filter id="worn" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="8" result="big"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="21" result="fine"/>
+      <feComposite in="big" in2="fine" operator="arithmetic" k2="0.8" k3="0.55" k4="-0.08" result="mix"/>
+      <feColorMatrix in="mix" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.4 0 0 0 -0.45" result="a"/>
+      <feComponentTransfer in="a" result="holes"><feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 0"/></feComponentTransfer>
+      <feComposite in="SourceGraphic" in2="holes" operator="in"/>
+    </filter>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="7"/>
+    </filter>
+    <path id="arcTop" d="M 834 994 A 62 62 0 0 1 958 994"/>
+    <path id="arcBot" d="M 700 1012 A 104 104 0 0 0 908 1012"/>
+    <mask id="cut">
+      <rect width="1000" height="1414" fill="#fff"/>
+      <path id="palm" fill="#000" d=""/>
+      <path fill="#000" d="M236 1006 C300 966 370 962 430 986 C490 1010 548 1012 610 982
+             C664 956 724 954 790 984 C812 994 808 1018 786 1024 C724 1040 676 1016 622 1036
+             C556 1060 490 1052 430 1030 C370 1008 310 1014 262 1040 C236 1054 210 1022 236 1006 Z"/>
+    </mask>
+  </defs>
+
+  <g filter="url(#worn)" fill="var(--blue)" stroke="var(--blue)">
+    <!-- perforated stamp edge -->
+    <path id="perf" fill="none" stroke-width="5" d=""/>
+    <rect x="196" y="262" width="608" height="890" fill="none" stroke-width="4"/>
+
+    <!-- La Concha with palm and sea cut out, scaled into the stamp -->
+    <g transform="translate(167 137) scale(0.74)" stroke="none">
+      <g filter="url(#rough)">
+        <path mask="url(#cut)" d="M62 1112 L62 768 C140 742 212 708 276 664 C330 626 368 588 402 548
+               C428 518 446 492 462 470 C476 452 490 452 502 470 C528 506 556 548 596 586
+               C640 626 700 650 770 670 C800 678 822 688 838 700 L838 1080 C838 1098 826 1112 806 1112 Z"/>
+      </g>
+    </g>
+
+    <!-- title -->
+    <text x="500" y="1124" text-anchor="middle" font-family="Bodoni72" font-size="128" stroke="none"
+          textLength="560" lengthAdjust="spacingAndGlyphs">MARBELLA</text>
+
+    <!-- wavy postmark lines crossing the left edge -->
+    <g fill="none" stroke-width="5" stroke-linecap="round" id="waves"></g>
+
+    <!-- round postmark -->
+    <g transform="rotate(-12 896 990)">
+      <circle cx="896" cy="990" r="92" fill="none" stroke-width="5"/>
+      <circle cx="896" cy="990" r="83" fill="none" stroke-width="2"/>
+      <text font-family="Bodoni72" font-size="40" stroke="none" letter-spacing="8">
+        <textPath href="#arcTop" startOffset="50%" text-anchor="middle">NLU</textPath></text>
+      <text x="896" y="1022" text-anchor="middle" font-family="Bodoni72" font-size="50" stroke="none" letter-spacing="2">2027</text>
+    </g>
+  </g>
+</svg>
+</div>
+<script>
+  const NS = "http://www.w3.org/2000/svg";
+  // perforated edge: rectangle whose sides are chains of small inward semicircles
+  (function () {
+    const x0 = 166, y0 = 232, x1 = 834, y1 = 1182, r = 13;
+    const nx = Math.round((x1 - x0) / (2 * r * 1.55)), ny = Math.round((y1 - y0) / (2 * r * 1.55));
+    const sx = (x1 - x0) / nx, sy = (y1 - y0) / ny;
+    let d = `M${x0} ${y0}`;
+    for (let i = 0; i < nx; i++) { const a = x0 + i * sx + (sx - 2 * r) / 2;
+      d += ` L${a} ${y0} A${r} ${r} 0 0 0 ${a + 2 * r} ${y0}`; } d += ` L${x1} ${y0}`;
+    for (let i = 0; i < ny; i++) { const a = y0 + i * sy + (sy - 2 * r) / 2;
+      d += ` L${x1} ${a} A${r} ${r} 0 0 0 ${x1} ${a + 2 * r}`; } d += ` L${x1} ${y1}`;
+    for (let i = 0; i < nx; i++) { const a = x1 - i * sx - (sx - 2 * r) / 2;
+      d += ` L${a} ${y1} A${r} ${r} 0 0 0 ${a - 2 * r} ${y1}`; } d += ` L${x0} ${y1}`;
+    for (let i = 0; i < ny; i++) { const a = y1 - i * sy - (sy - 2 * r) / 2;
+      d += ` L${x0} ${a} A${r} ${r} 0 0 0 ${x0} ${a - 2 * r}`; } d += " Z";
+    document.getElementById("perf").setAttribute("d", d);
+  })();
+  // postmark waves
+  (function () {
+    const g = document.getElementById("waves");
+    for (let i = 0; i < 5; i++) {
+      const y = 372 + i * 26; let d = "";
+      for (let x = 72; x <= 430; x += 4) {
+        const yy = y + Math.sin((x - 72) / 46 + i * 0.15) * 10;
+        d += (d ? " L" : "M") + x + " " + yy.toFixed(1);
+      }
+      const p = document.createElementNS(NS, "path"); p.setAttribute("d", d);
+      if (i === 2) p.setAttribute("stroke-dasharray", "28 14 300");
+      g.appendChild(p);
+    }
+  })();
+  // palm cut-out (same silhouette as the first postcard)
+  (function () {
+    const cx = 452, cy = 772, parts = [];
+    parts.push(`M${cx-10} ${cy+8} C${cx-14} ${cy+90} ${cx-30} ${cy+170} ${cx-46} ${cy+232}
+                L${cx-12} ${cy+232} C${cx+2} ${cy+170} ${cx+14} ${cy+90} ${cx+12} ${cy+8} Z`);
+    const fronds = [[-168,150,52],[-140,170,40],[-112,150,34],[-76,120,26],[-30,135,30],[8,165,38],[40,150,50],[-200,120,60]];
+    for (const [deg, len, droop] of fronds) {
+      const a = deg * Math.PI / 180, ux = Math.cos(a), uy = Math.sin(a), nx = -uy, ny = ux;
+      const tx = cx + ux * len, ty = cy + uy * len + droop, mx = cx + ux * len * 0.5, my = cy + uy * len * 0.5 - 18, w = 40;
+      parts.push(`M${cx} ${cy} Q${mx + nx*w} ${my + ny*w} ${tx} ${ty} Q${mx - nx*w*0.15} ${my - ny*w*0.15 + 22} ${cx} ${cy} Z`);
+    }
+    document.getElementById("palm").setAttribute("d", parts.join(" "));
+  })();
+  const fmt = new URLSearchParams(location.search).get("format") || "postal";
+  const sizes = { postal: [1240, 1754], feed: [1080, 1350], stories: [1080, 1920] };
+  const [W, H] = sizes[fmt];
+  const c = document.getElementById("canvas"); c.style.width = W + "px"; c.style.height = H + "px";
+  const art = document.getElementById("art"), s = Math.min(W / 1000, H / 1414);
+  art.setAttribute("width", 1000 * s); art.setAttribute("height", 1414 * s);
+</script>
+</body>
+</html>
